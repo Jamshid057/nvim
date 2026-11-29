@@ -17,4 +17,5 @@ vim.opt.rtp:prepend(lazypath)
 require("lazy").setup({
     spec = "jakhon.lazy",
     change_detection = { notify = false },
+    rocks = { enabled = false }, -- No configured plugin uses LuaRocks.
 })

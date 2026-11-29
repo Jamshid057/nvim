@@ -1,3 +1,4 @@
+require("jakhon.environment")
 require("jakhon.remap")
 require("jakhon.set")
 require("jakhon.autocmds")

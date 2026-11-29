@@ -1,13 +1,13 @@
 return {
     {
-        "briones-gabriel/darcula-solid.nvim",
+        "craftzdog/solarized-osaka.nvim",
         lazy = false,
         priority = 1000,
-        dependencies = {
-            "rktjmp/lush.nvim",
-        },
         config = function()
-            vim.cmd("colorscheme darcula-solid")
+            require("solarized-osaka").setup({
+                styles = { sidebars = "transparent", floats = "transparent" },
+            })
+            vim.cmd("colorscheme solarized-osaka")
         end,
     },
     {

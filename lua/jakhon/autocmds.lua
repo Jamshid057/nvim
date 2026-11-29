@@ -17,7 +17,7 @@ vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
         local path = vim.api.nvim_buf_get_name(event.buf)
         local django_project = vim.fs.root(path, { "manage.py" })
         local text = table.concat(vim.api.nvim_buf_get_lines(event.buf, 0, 100, false), "\n")
-        if django_project or text:find("{%") or text:find("{{") then
+        if django_project or text:find("{%", 1, true) or text:find("{{", 1, true) then
             vim.bo[event.buf].filetype = "htmldjango"
         end
     end,
@@ -90,5 +90,16 @@ vim.api.nvim_create_autocmd("LspAttach", {
         vim.keymap.set("n", "]d", function()
             vim.diagnostic.jump({ count = -1, float = true })
         end, opts)
+    end,
+})
+
+-- Format on :w for languages whose formatter is handled by LSP (python also sorts imports).
+local format_on_save = { python = true, c = true, cpp = true, rust = true }
+vim.api.nvim_create_autocmd("BufWritePre", {
+    group = group,
+    callback = function(event)
+        if format_on_save[vim.bo[event.buf].filetype] then
+            require("jakhon.format").format({ silent = true })
+        end
     end,
 })
